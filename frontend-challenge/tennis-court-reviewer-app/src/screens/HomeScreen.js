@@ -27,8 +27,8 @@ export default function HomeScreen({ navigation }) {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Tennis Courts</Text>
-        <Text style={styles.headerSubtitle}>Find and review local courts</Text>
+        <Text style={styles.headerTitle}>Tennis Courts Reviewer</Text>
+        <Text style={styles.headerSubtitle}>Find and review local tennis courts</Text>
       </View>
 
       <View style={styles.searchRow}>
@@ -54,7 +54,7 @@ export default function HomeScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f6f7fb' },
   header: { padding: 16, paddingTop: 24 },
-  headerTitle: { fontSize: 26, fontWeight: '700', marginBottom: 4 },
+  headerTitle: { fontSize: 26, fontWeight: '700', marginBottom: 4, color:'#003619' },
   headerSubtitle: { color: '#6b7280' },
   searchRow: { paddingHorizontal: 16, marginBottom: 8 },
   searchInput: { backgroundColor: '#fff', padding: 12, borderRadius: 10, elevation: 1 }

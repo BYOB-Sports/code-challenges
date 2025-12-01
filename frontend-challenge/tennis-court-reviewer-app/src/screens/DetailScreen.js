@@ -52,7 +52,11 @@ return (
 <Image source={{ uri: court.image }} style={styles.detailImage} />
 <View style={styles.detailContent}>
 <Text style={styles.detailTitle}>{court.name}</Text>
-<Text style={styles.detailAddress}>{court.address}</Text>
+<Text style={styles.detailAddress}>{court.location}</Text>
+<Text style={styles.detailAddress}>Number of courts: {court.courts}</Text>
+<Text style={styles.detailAddress}>Surface Type: {court.surface}</Text>
+<Text style={styles.detailAddress}>Indoor Court?: {court.isIndoor}</Text>
+<Text style={styles.detailAddress}>Per Hour Price: ${court.pricePerHour}</Text>
 
 
 <View style={styles.metaRow}>
@@ -74,7 +78,7 @@ return (
 
 {reviews.length === 0 && (
 <View style={styles.emptyState}>
-<Text style={styles.emptyText}>No reviews yet — be the first!</Text>
+<Text style={styles.emptyText}>No reviews yet. Be the first!</Text>
 </View>
 )}
 
@@ -91,11 +95,11 @@ return (
 
 
 <View style={styles.rowBetween}>
-<Text style={{ fontWeight: '600' }}>Rating</Text>
+<Text style={{ fontWeight: '600', color:"#003619" }}>Rating</Text>
 <View style={{ flexDirection: 'row' }}>
 {[1,2,3,4,5].map(n => (
 <TouchableOpacity key={n} onPress={() => setRating(n)} style={{ padding: 6 }}>
-<Text style={{ fontSize: 20 }}>{n <= rating ? '★' : '☆'}</Text>
+<Text style={{ fontSize: 20, color:"#04eb70ff" }}>{n <= rating ? '★' : '☆'}</Text>
 </TouchableOpacity>
 ))}
 </View>
@@ -103,7 +107,7 @@ return (
 
 
 <TextInput
-placeholder="Share your experience (tennis surface, lights, nets, crowd...)"
+placeholder="Share your experience visiting this tennis court..."
 value={text}
 onChangeText={setText}
 style={styles.textArea}
@@ -130,23 +134,23 @@ const styles = StyleSheet.create({
 container: { flex: 1, backgroundColor: '#f6f7fb' },
 detailImage: { width: '100%', height: 220 },
 detailContent: { padding: 16 },
-detailTitle: { fontSize: 22, fontWeight: '800' },
+detailTitle: { fontSize: 22, fontWeight: '800', color:'#003619'},
 detailAddress: { color: '#6b7280', marginTop: 6 },
 metaRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 12, alignItems: 'center' },
-metaLabel: { color: '#374151' },
+metaLabel: { color: '#003619' },
 metaValue: { fontWeight: '700', fontSize: 16 },
-primaryButton: { backgroundColor: '#2563eb', paddingVertical: 12, borderRadius: 10,flex: 1, alignItems: 'center'},
+primaryButton: { backgroundColor: '#003619', paddingVertical: 12, borderRadius: 10,flex: 1, alignItems: 'center'},
 primaryButtonText: { color: '#fff', fontWeight: '700' },
 secondaryButton: { backgroundColor: '#eef2ff', paddingVertical: 12, borderRadius: 10, flex: 1, alignItems: 'center' },
-secondaryButtonText: { color: '#3730a3', fontWeight: '700' },
+secondaryButtonText: { color: '#003619', fontWeight: '700' },
 sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 18, marginBottom: 8 },
-sectionTitle: { fontSize: 18, fontWeight: '700' },
+sectionTitle: { fontSize: 18, fontWeight: '700', color:"#003619"},
 sectionCount: { color: '#6b7280' },
 emptyState: { padding: 14, backgroundColor: '#fff', borderRadius: 10 },
 emptyText: { color: '#6b7280' },
 modalOverlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.35)' },
 modalCard: { backgroundColor: '#fff', padding: 16, borderTopLeftRadius: 12, borderTopRightRadius: 12 },
-modalTitle: { fontSize: 18, fontWeight: '800', marginBottom: 12 },
+modalTitle: { fontSize: 18, fontWeight: '800', marginBottom: 12, color:"#003619"},
 textArea: { backgroundColor: '#f3f4f6', padding: 10, borderRadius: 8, marginTop: 8, minHeight: 80, textAlignVertical: 'top' },
 modalButtonsRow: { flexDirection: 'row', marginTop: 12 },
 rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }
