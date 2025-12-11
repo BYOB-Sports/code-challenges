@@ -1,18 +1,50 @@
-# Match Rating Challenge!
+# Welcome to your Expo app 👋
 
-This is a local match rating engine.  But, oh no! There's something wrong and it is your job to fix it.
+This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
-## Instructions
+## Get started
 
-1. Clone this repo locally
-2. Create your own branch for your solution.
-3. Run the app and see if you can find the problem.
-4. Fix the problem and push your changes to your branch.
-5. Create a PR to merge your branch into master.
-    a. Add a commit message explaining what you did.
+1. Install dependencies
 
-## Notes
+   ```bash
+   npm install
+   ```
 
-- Do not modify the apis -- they are mock endpoints! 
-- You can modify the UI/UX all you want.
-- You are allowed to use coding assitants, but, include all your prompts in the your commit message(s).
+2. Start the app
+
+   ```bash
+   npx expo start
+   ```
+
+In the output, you'll find options to open the app in a
+
+- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
+- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
+- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
+- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+
+You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+
+## Get a fresh project
+
+When you're ready, run:
+
+```bash
+npm run reset-project
+```
+
+This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+
+## Learn more
+
+To learn more about developing your project with Expo, look at the following resources:
+
+- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
+- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+
+## Join the community
+
+Join our community of developers creating universal apps.
+
+- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
+- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
