@@ -1,0 +1,36 @@
+.outer-container {
+    padding-top: 15%;
+}
+
+.court-name {
+    border-radius: 15%;
+    background-color: #FFA500;
+    border: 4px solid #f09e06;
+    color: white;
+}
+
+.back-button {
+    background-color: #f09e06;
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    border: 0px;
+    height: 40px;
+    width: 80px;
+    border-radius: 5%;
+    margin-right: 95%;
+    margin-left: 15%;
+}
+
+.reviews-button {
+    background-color: #f09e06;
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    border: 0px;
+    height: 40px;
+    width: 200px;
+    border-radius: 5%;
+    margin-top: 15%;
+    margin-bottom: 10%;
+}
