@@ -22,7 +22,9 @@ export const Review = ({ review }: { review: ReviewType }) => {
       >
         {review.rating} ⭐ - {review.userId}
       </ThemedText>
-      <ThemedText>{review.comment}</ThemedText>
+      <ThemedText style={{ fontStyle: review.comment ? "normal" : "italic" }}>
+        {review.comment ?? "No comment."}
+      </ThemedText>
     </ThemedView>
   );
 };
