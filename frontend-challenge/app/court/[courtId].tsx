@@ -1,8 +1,10 @@
 import { Image } from "expo-image";
-import { StyleSheet } from "react-native";
+import { useState } from "react";
+import { StyleSheet, TouchableOpacity } from "react-native";
 
 import ParallaxScrollView from "@/components/parallax-scroll-view";
 import { Review } from "@/components/Review";
+import { ReviewModal } from "@/components/ReviewModal";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { useCourts } from "@/hooks/useCourts";
@@ -11,11 +13,13 @@ import { useLocalSearchParams } from "expo-router";
 
 export default function CourtScreen() {
   const { courtId } = useLocalSearchParams<{ courtId: string }>();
-  const { data: courts } = useCourts();
+  const { data: courts, submitNewReview } = useCourts();
   const court = courts?.find((c) => c.id === courtId);
   const { id, name, reviews, numberOfCourts, surfaceType } = court!;
 
   const { distanceFromUser, averageRating } = getCourtMetadata(court!);
+
+  const [reviewModalOpen, setReviewModalOpen] = useState(false);
 
   return (
     <ParallaxScrollView
@@ -49,6 +53,33 @@ export default function CourtScreen() {
           {reviews.length === 1 ? "review" : "reviews"})
         </ThemedText>
       </ThemedView>
+      <TouchableOpacity
+        onPress={() => {
+          console.log("WRITING A REVIEW");
+          setReviewModalOpen(true);
+        }}
+      >
+        <ThemedText
+          style={{
+            marginTop: 12,
+            borderRadius: 8,
+            padding: 8,
+            backgroundColor: "#999",
+            textAlign: "center",
+          }}
+        >
+          Write a Review
+        </ThemedText>
+        <ReviewModal
+          visible={reviewModalOpen}
+          onClose={() => setReviewModalOpen(false)}
+          onSubmit={(review) => {
+            console.log("Submitted review:", review);
+            submitNewReview(review);
+          }}
+          id={id}
+        />
+      </TouchableOpacity>
       {reviews.length ? (
         reviews.map((review) => <Review key={review.id} review={review} />)
       ) : (

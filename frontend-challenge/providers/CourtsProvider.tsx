@@ -1,4 +1,5 @@
 import { createMockReview } from "@/mock-data/reviews";
+import { Review } from "@/types/review";
 import { User } from "@/types/user";
 import React, { createContext, PropsWithChildren, useEffect } from "react";
 import { createMockTennisCourt } from "../mock-data/tennisCourts";
@@ -8,12 +9,14 @@ export type CourtsContextType = {
   loading: boolean;
   error: Error | null;
   data: undefined | TennisCourt[];
+  submitNewReview: (review: Review) => void;
 };
 
 export const CourtsContext = createContext<CourtsContextType>({
   loading: false,
   error: null,
   data: undefined,
+  submitNewReview: () => {},
 });
 
 type CourtsProviderProps = {};
@@ -56,6 +59,22 @@ export function CourtsProvider({
   const [error, setError] = React.useState<Error | null>(null);
   const [data, setData] = React.useState<TennisCourt[] | undefined>(undefined);
 
+  const submitNewReview = (review: Review) => {
+    setData((prevData) => {
+      if (!prevData) return prevData;
+
+      return prevData.map((court) => {
+        if (court.id === review.courtId) {
+          return {
+            ...court,
+            reviews: [...court.reviews, review],
+          };
+        }
+        return court;
+      });
+    });
+  };
+
   useEffect(() => {
     setLoading(true);
     // Simulate API call
@@ -77,6 +96,7 @@ export function CourtsProvider({
         loading,
         error,
         data,
+        submitNewReview,
       }}
     >
       {children}
