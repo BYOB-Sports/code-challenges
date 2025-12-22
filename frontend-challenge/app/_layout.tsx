@@ -18,6 +18,10 @@ export default function RootLayout() {
       <CourtsProvider>
         <Stack>
           <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="court/[courtId]"
+            options={{ headerShown: false, title: "Court" }}
+          />
         </Stack>
         <StatusBar style="auto" />
       </CourtsProvider>
